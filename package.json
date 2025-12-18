@@ -1,0 +1,16 @@
+{
+  "name": "double-sidenav-poc",
+  "version": "1.0.0",
+  "description": "POC for double side navigation component",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "sass": "^1.70.0",
+    "vite": "^5.0.0",
+    "vanilla-framework": "^4.15.0"
+  }
+}

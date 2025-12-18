@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Double Side Navigation POC - Canonical 360s</title>
+
+    <link rel="shortcut icon" href="https://assets.ubuntu.com/v1/e6b1c303-COF%20favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/sass/styles.scss">
+  </head>
+  <body data-page="home" class="has-side-navigation">
+    <a href="#main-content" class="p-link--skip">Skip to main content</a>
+    <div class="l-application is-paper">
+      <div id="navigation-container"></div>
+
+      <!-- Main Content Area -->
+      <div id="main-content">
+        <div class="p-strip">
+          <div class="row">
+            <div class="col-12">
+              <h1>Double Side Navigation POC</h1>
+              <p class="p-heading--5">This is a proof of concept for the double side navigation component.</p>
+              
+              <div class="p-notification--information">
+                <div class="p-notification__content">
+                  <h3 class="p-notification__title">How to use:</h3>
+                  <ul class="p-list">
+                    <li class="p-list__item">Click the <strong>Menu</strong> button in the top bar to expand the side navigation</li>
+                    <li class="p-list__item">Use the <strong>pin/collapse button</strong> to toggle the navigation state</li>
+                    <li class="p-list__item">Click on <strong>Your results</strong> or <strong>Your team</strong> to see the nested navigation</li>
+                    <li class="p-list__item">Use <strong>Ctrl + E</strong> keyboard shortcut to quickly toggle the navigation</li>
+                    <li class="p-list__item"><strong>Click any menu item</strong> to navigate to that page with proper highlighting</li>
+                  </ul>
+                </div>
+              </div>
+
+              <h2>Quick Links</h2>
+              <div class="p-card">
+                <div class="p-card__content">
+                  <ul class="p-list">
+                    <li class="p-list__item"><a href="/pages/notes.html">Your notes</a></li>
+                    <li class="p-list__item"><a href="/pages/review.html">360 review</a></li>
+                    <li class="p-list__item"><a href="/pages/results.html">Your results - Results</a></li>
+                    <li class="p-list__item"><a href="/pages/commentary.html">Your results - Feedback</a></li>
+                    <li class="p-list__item"><a href="/pages/analysis.html">Your results - Analysis</a></li>
+                    <li class="p-list__item"><a href="/pages/team-dashboard.html">Your team - Team dashboard</a></li>
+                    <li class="p-list__item"><a href="/pages/individual-results.html">Your team - Individual results</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <hr class="p-rule">
+
+              <h2>Features</h2>
+              <div class="row">
+                <div class="col-4">
+                  <h3 class="p-heading--5">Collapsible Navigation</h3>
+                  <p>The side navigation can be collapsed to icons-only view or expanded to show full labels.</p>
+                </div>
+                <div class="col-4">
+                  <h3 class="p-heading--5">Nested Menus</h3>
+                  <p>Support for slide-in nested menus with smooth transitions and back navigation.</p>
+                </div>
+                <div class="col-4">
+                  <h3 class="p-heading--5">Responsive Design</h3>
+                  <p>Adapts to different screen sizes with appropriate behaviors for mobile and desktop.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-tooltip--right is-detached u-hide u-hide--small" id="toggle-tooltip">
+      <span class="p-tooltip__message" role="tooltip">Expand (Ctrl + E)</span>
+    </div>
+
+    <script type="module" src="/sidenav/navigation.js"></script>
+  </body>
+</html>

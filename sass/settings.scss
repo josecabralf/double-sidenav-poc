@@ -1,0 +1,27 @@
+// sass:map is needed to merge settings maps
+@use 'sass:map';
+
+// Import Vanilla's base settings
+@import 'vanilla-framework';
+
+// Define maps that contain settings you want to customise.
+$custom-settings-text: (
+  nudge: 0.05rem,
+  line-height: 2.5 * $sp-unit,
+  font-size: 1,
+  sp-after: $spv--large,
+  sp-before: $spv--x-large,
+);
+$base-font-sizes-override: (
+  base: 0.875rem,
+  large: 1rem,
+);
+/* $increase-font-size-on-larger-screens: false; */
+$breakpoint-x-large: 2561px;
+
+// Merge the custom settings with the default settings.
+$settings-text-p: map.merge($settings-text-h6, $custom-settings-text);
+$settings-text-p: map.merge($settings-text-h5, $custom-settings-text);
+$settings-text-p: map.merge($settings-text-p, $custom-settings-text);
+$base-font-sizes: map.merge($base-font-sizes, $base-font-sizes-override);
+$application-layout--side-nav-width-collapsed: 3rem;

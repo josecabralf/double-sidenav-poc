@@ -1,0 +1,161 @@
+{% load versioned_static %}
+{% block scripts %}
+  <script src="{% versioned_static 'dist/sidenav.js' %}"></script>
+{% endblock scripts %}
+
+<div class="l-navigation-bar p-navigation">
+  <div class="p-navigation__banner">
+    <div class="p-navigation__tagged-logo">
+      <!-- <a class="p-navigation__link" href="/" aria-label="Canonical My Workplace - Home"> -->
+        <a class="p-navigation__link" href="/" aria-label="Canonical 360 - Home">
+        <div class="p-navigation__logo-tag">
+          <img class="p-navigation__logo-icon" src="https://assets.ubuntu.com/v1/82818827-CoF_white.svg" alt="Canonical logo" width="95">
+        </div>
+        <!-- <span class="p-navigation__logo-title is-fading-when-collapsed">My Workplace</span> -->
+        <span class="p-navigation__logo-title is-fading-when-collapsed">360 Review</span>
+      </a>
+    </div>
+    <ul class="p-navigation__items">
+      <li class="p-navigation__item">
+          <button class="js-menu-button p-navigation__link">Menu</button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<header class="l-navigation l-side-navigation is-collapsed">
+  <div class="l-navigation__drawer l-side-navigation__drawer">
+    <div class="p-panel">
+      <div class="p-panel__header is-sticky">
+        <div class="p-navigation__tagged-logo">
+          <!-- <a class="p-navigation__link" href="/" aria-label="Canonical My Workplace - Home"> -->
+          <a class="p-navigation__link" href="/" aria-label="Canonical 360 - Home">
+            <div class="p-navigation__logo-tag">
+              <img class="p-navigation__logo-icon" src="https://assets.ubuntu.com/v1/82818827-CoF_white.svg" alt="Canonical logo" width="95">
+            </div>
+            <!-- <span class="p-navigation__logo-title is-fading-when-collapsed">My Workplace</span> -->
+            <span class="p-navigation__logo-title is-fading-when-collapsed">360 Review</span>
+          </a>
+        </div>
+        <div class="p-side-navigation__controls">
+          <button class="p-button--base has-icon u-no-margin js-menu-pin u-rotate-180" aria-label="Collapse navigation" aria-describedby="toggle-tooltip">
+            <i class="p-icon--toggle-side-nav"></i>
+          </button>
+          <button class="p-button--base u-no-margin u-hide--medium js-menu-close" aria-label="Close menu">Close Menu</button>
+        </div>
+      </div>
+
+      <div class="p-panel__content">
+        <div class="p-side-navigation--icons" id="drawer-icons">
+          <nav id="main-nav" aria-label="Main navigation">
+            <div class="navigation-group" role="group" aria-labelledby="nav-heading-360">
+              <!-- <h3 class="p-side-navigation__heading" id="nav-heading-360">360 REVIEW</h3> -->
+              <ul class="p-side-navigation__list">
+                {% url 'notes' as notes_url %}
+                <li class="p-side-navigation__item" role="menuitem">
+                    <a class="p-side-navigation__link" href="{{ notes_url }}" {% if notes_url in current_path %}aria-current="page"{% endif %}>
+                      <i class="p-icon--file p-side-navigation__icon"></i>
+                      <span class="p-side-navigation__label">Your notes</span>
+                    </a>
+                </li>
+                {% url 'review' as review_url %}
+                <li class="p-side-navigation__item" role="menuitem">
+                    <a class="p-side-navigation__link" href="{{ review_url }}" {% if review_url in current_path %}aria-current="page"{% endif %}>
+                      <i class="p-icon--spinner p-side-navigation__icon"></i>
+                      <span class="p-side-navigation__label">360 review</span>
+                    </a>
+                </li>
+                {% url 'results' as result_url %}
+                <li class="p-side-navigation__item" role="menuitem">
+                  <i class="p-icon--plans p-side-navigation__icon"></i>
+                  <button class="p-side-navigation__toggle-button" aria-expanded="false">Your results</button>
+                  <div class="js-slide-panel">
+                    <ul class="p-side-navigation__list" aria-expanded="false">
+                      <li class="p-side-navigation__item collapsible-back-button">
+                        <i class="p-icon--chevron-left p-side-navigation__icon"></i>
+                        <button class="p-side-navigation__link js-back-button" aria-label="Back">Back</button>
+                      </li>
+                      <li class="p-side-navigation__item">
+                        <a class="p-side-navigation__link" href="{{ result_url }}?tab=results" {% if result_url == current_path and request.GET.tab|default:"results" == "results" %}aria-current="page"{% endif %}>
+                          Results
+                        </a>
+                      </li>
+                      <li class="p-side-navigation__item">
+                        <a class="p-side-navigation__link" href="{{ result_url }}?tab=commentary" {% if result_url == current_path and request.GET.tab == "commentary" %}aria-current="page"{% endif %}>
+                          Feedback
+                        </a>
+                      </li>
+                      <li class="p-side-navigation__item">
+                        <a class="p-side-navigation__link" href="{{ result_url }}?tab=analysis" {% if result_url == current_path and request.GET.tab == "analysis" %}aria-current="page"{% endif %}>
+                          Analysis
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                {% if employee.is_manager %}
+                    {% url 'reports' as report_url %}
+                    <li class="p-side-navigation__item" role="menuitem">
+                      <i class="p-icon--user-group p-side-navigation__icon"></i>
+                      <button class="p-side-navigation__toggle-button" aria-expanded="false">Your team</button>
+                      <div class="js-slide-panel">
+                        <ul class="p-side-navigation__list" aria-expanded="false">
+                          <li class="p-side-navigation__item collapsible-back-button">
+                            <i class="p-icon--chevron-left p-side-navigation__icon"></i>
+                            <button class="p-side-navigation__link js-back-button" aria-label="Back">Back</button>
+                          </li>
+                          <li class="p-side-navigation__item">
+                            <a class="p-side-navigation__link" href="{{ report_url }}?tab=results" {% if report_url in current_path and request.GET.tab|default:"results" == "results" %}aria-current="page"{% endif %}>
+                              Team dashboard
+                            </a>
+                          </li>
+                          <li class="p-side-navigation__item">
+                            <a class="p-side-navigation__link" href="{{ report_url }}?tab=reports" {% if report_url in current_path and request.GET.tab == "reports" %}aria-current="page"{% endif %}>
+                              Individual results
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                {% endif %}
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-panel__footer is-sticky">
+        {% if employee %}
+        <div class="footer__content">
+          <div class="footer__row">
+            <img src="{{ employee.email|generate_gravatar_url }}" alt="{{ employee.name }}" class="footer__user-image">
+            <span class="footer__user-name is-fading-when-collapsed">{{ employee.name }}</span>
+          </div>
+          <!-- <div class="footer__row">
+            <button class="p-button--base action js-notifications" aria-label="Notifications" aria-describedby="notifications-tooltip">
+              <i class="p-icon--notifications" aria-hidden="true"></i>
+              <span class="footer__user-name is-fading-when-collapsed">Notifications</span>
+            </button>
+          </div> -->
+          <!-- <div class="footer__row">
+            <button class="p-button--base action js-logout" aria-label="Log Out" aria-describedby="logout-tooltip">
+              <i class="p-icon--log-out"></i>
+              <span class="footer__user-name is-fading-when-collapsed">Log Out</span>
+            </button>
+          </div>
+        </div> -->
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="p-tooltip--right is-detached u-hide u-hide--small" id="toggle-tooltip">
+  <span class="p-tooltip__message" role="tooltip">Expand (Ctrl + E)</span>
+</div>
+<!-- <div class="p-tooltip--right is-detached u-hide u-hide--small" id="notifications-tooltip">
+  <span class="p-tooltip__message" role="tooltip">Notifications</span>
+</div> -->
+<!-- <div class="p-tooltip--right is-detached u-hide u-hide--small" id="logout-tooltip">
+  <span class="p-tooltip__message" role="tooltip">Log Out</span>
+</div> -->

@@ -1,0 +1,34 @@
+{% load versioned_static %}
+{% load versioned_static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% block meta %}
+    {% endblock meta %}
+
+    <title>{% block title %}{% endblock %}Canonical 360s</title>
+
+    <link rel="shortcut icon" href="https://assets.ubuntu.com/v1/e6b1c303-COF%20favicon.ico" type="image/x-icon">
+    {% block styles %}
+      <link rel="stylesheet" href="{% versioned_static 'css/styles.css' %}">
+    {% endblock styles %}
+
+    {% block scripts %}
+    {% endblock scripts %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <a href="#main-content" class="p-link--skip">Skip to main content</a>
+    <div class="l-application is-paper">
+      {% block sidenav %}
+          {% include "_sidenav.html" %}
+      {% endblock sidenav %}
+
+      <div class="l-main" id="main-content">
+      </div>
+    </div>
+  </body>
+</html>

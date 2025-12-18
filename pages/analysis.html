@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analysis - Canonical 360s</title>
+    <link rel="shortcut icon" href="https://assets.ubuntu.com/v1/e6b1c303-COF%20favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/sass/styles.scss">
+  </head>
+  <body data-page="analysis" class="has-side-navigation">
+    <a href="#main-content" class="p-link--skip">Skip to main content</a>
+    <div class="l-application is-paper has-secondary-sidenav">
+      <div id="navigation-container"></div>
+      <div id="main-content">
+        <div class="secondary-sidenav">
+          <div class="secondary-nav">
+            <div class="secondary-nav__header">
+              <h4>Your notes</h4>
+            </div>
+            <div class="secondary-nav__list">
+              <form method="get" class="secondary-nav__search">
+                <input type="search" name="reviewee" placeholder="Search or add people">
+              </form>
+              <div class="secondary-nav__content">
+                <div class="secondary-nav__list__group">
+                  <a href="/notes" class="secondary-nav__list__item p-link--soft" aria-current="page">Self notes</a>
+                </div>
+                <hr>
+                <div class="secondary-nav__list__group">
+                  <h5 class="p-text--small-caps secondary-nav__list__group--title">Reports</h5>
+                  <div class="secondary-nav__list__subgroup">
+                    <h5 class="p-text--small secondary-nav__list__group--sub-title">Associate</h5>
+                    <a href="/notes/asmith" class="secondary-nav__list__item p-link--soft">Adam Smith</a>
+                  </div>
+                  <div class="secondary-nav__list__subgroup">
+                    <h5 class="p-text--small secondary-nav__list__group--sub-title">Profession I</h5>
+                    <a href="/notes/ppepper" class="secondary-nav__list__item p-link--soft">Pedro Pepper</a>
+                    <a href="/notes/hroberts" class="secondary-nav__list__item p-link--soft">Hugh Roberts</a>
+                  </div>
+                </div>
+                <hr>
+                <div class="secondary-nav__list__group">
+                  <h5 class="p-text--small-caps secondary-nav__list__group--title">Head of</h5>
+                  <a href="/notes/jcruise" class="secondary-nav__list__item p-link--soft">Joe Cruise</a>
+                  <h5 class="p-text--small-caps secondary-nav__list__group--title">Profession II</h5>
+                  <a href="/notes/aadams" class="secondary-nav__list__item p-link--soft">Amy Adams</a>
+                </div>
+                <hr>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="main-content-area">
+          <div class="p-strip">
+            <div class="row">
+              <div class="col-12">
+                <h1>Analysis</h1>
+                <p class="p-heading--5">Analyze trends and patterns in your feedback.</p>
+                <hr class="p-rule">
+                <div class="p-notification--information">
+                  <div class="p-notification__content">
+                    <p class="p-notification__message">This is the analysis page. The "Your results > Analysis" menu item should be highlighted.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-tooltip--right is-detached u-hide u-hide--small" id="toggle-tooltip">
+      <span class="p-tooltip__message" role="tooltip">Expand (Ctrl + E)</span>
+    </div>
+    <script type="module" src="/sidenav/navigation.js"></script>
+  </body>
+</html>

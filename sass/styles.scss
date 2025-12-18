@@ -1,0 +1,257 @@
+// Sass styles go here
+
+// vanilla patterns
+@import 'vanilla-framework/scss/build';
+
+// Component
+@import 'layout_side-navigation';
+@import 'settings';
+@import 'secondary-sidenav';
+
+// Include Vanilla AFTER the custom settings are imported - this causes Vanilla to use your custom settings.
+@include vanilla;
+
+@include vf-p-icon-in-progress;
+@include vf-p-icon-status-waiting;
+@include vf-p-icon-toggle-side-nav;
+@include vf-p-icon-notifications;
+@include vf-p-icon-log-out;
+@include vf-p-icon-plans;
+@include vf-p-icon-file;
+@include vf-p-icon-user-group;
+@include layout_side-navigation;
+@include secondary-sidenav;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.main-content { 
+  height: 100vh;
+}
+
+.u-show {
+  display: block !important;
+}
+
+.p-heading--stylized {
+  font-weight: 100;
+}
+
+[class^='p-strip'].is-bordered {
+  margin-bottom: 0;
+}
+
+.results {
+  &__table {
+    td:not(:last-child),
+    th:not(:last-child) {
+      padding-right: 0;
+    }
+  }
+}
+
+.js-review-status {
+  & .p-form__control {
+    & select {
+      margin-left: 1rem;
+    }
+  }
+}
+
+.js-comment-area {
+  margin-top: 30px;
+
+  textarea {
+    max-width: 100%;
+  }
+}
+
+.js-comment-inputs-block {
+  margin-top: 4rem;
+}
+
+.js-review-complete {
+  display: none;
+
+  span {
+    padding-left: $sp-x-large;
+    padding-right: $sp-xxx-large;
+  }
+}
+
+.invalid-input {
+  border: 1px $color-negative solid;
+}
+
+.row.measurement-explanation {
+  margin-bottom: $sp-medium;
+}
+
+.p-link {
+  @extend a;
+}
+
+@media screen and (max-width: $breakpoint-small) {
+  .js-review-status {
+    & .p-form__label {
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+
+    & .p-form__control {
+      flex-basis: 100%;
+      max-width: 100%;
+
+      & select {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+// XXX - Ant: 07.03.2019
+// This hack can be removed once this issue is resolved:
+// https://github.com/vanilla-framework/vanilla-framework/issues/2199
+input[type='checkbox']:focus + label::before {
+  outline: 1px solid #19b6ee;
+  outline-offset: 0;
+}
+
+// Added because we don't want the footer text to wrap
+p.copyright {
+  max-width: unset;
+}
+
+// Indent classes for the reports page to avoid nesting lists
+// We should not need more than 10 levels for now
+@for $i from 1 through 10 {
+  .indent-#{$i} {
+    margin-top: 0.2rem !important;
+    padding-left: $i * 40px;
+  }
+}
+
+.u-show--only-child:not(:only-child) {
+  display: none;
+}
+
+.box-list--active {
+  color: #000;
+}
+
+.p-icon--placeholder {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+}
+
+.u-overflow-break {
+  overflow-wrap: break-word;
+}
+
+.u-flex {
+  display: flex;
+
+  &__item {
+    &--auto {
+      flex: auto;
+    }
+  }
+}
+
+.p-accordion--chevron {
+  .p-accordion__panel {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .p-accordion__tab {
+    $icon-size: map-get($icon-sizes, heading-icon--small);
+
+    padding-left: 1rem;
+
+    &[aria-expanded='true'],
+    &[aria-expanded='false'] {
+      background: none;
+      position: relative;
+    }
+
+    &[aria-expanded='true']::before {
+      transform: rotate(180deg);
+    }
+
+    &::before {
+      @include vf-icon-chevron($color-mid-dark);
+
+      content: '';
+      width: $icon-size;
+      height: $icon-size;
+      background-size: $icon-size;
+      position: absolute;
+      top: calc(50% - #{$icon-size} / 2);
+      right: 1rem;
+    }
+  }
+}
+
+.p-tabs {
+  overflow: visible;
+}
+
+.p-form > .p-accordion__panel {
+  margin-top: 1rem;
+}
+
+// Creates space for the headings in the last row so a line break
+// doesn't break the grid alignment
+@media screen and (max-width: $breakpoint-x-small) {
+  .review-grid-square:nth-of-type(n + 7) .review-grid-square__title {
+    min-height: 52px;
+  }
+}
+
+.u-highlight {
+  background-color: inherit;
+  color: inherit;
+  font-weight: 700;
+}
+
+// Override to remove the scrollbar in accordions
+// for the reports page
+[data-js-reports-list] .p-accordion__panel,
+[data-js-reports-list] .review-list__panel {
+  overflow: hidden;
+}
+
+.colleagues-review-container {
+  .colleagues-review-nav {
+    overflow-y: auto;
+    height: 90vh;
+    position: sticky;
+    top: 0;
+
+    @media screen and (max-width: $breakpoint-large - 1) {
+      overflow: unset;
+      height: unset;
+      position: unset;
+      top: unset;
+    }
+  }
+
+  .colleagues-review-body {
+    overflow: hidden auto;
+
+    @media screen and (max-width: $breakpoint-large - 1) {
+      overflow: unset;
+    }
+  }
+}
+
+.download-reviews-button {
+  margin-top: 1rem;
+}
+
+.u-rotate-180 {
+  transform: rotate(180deg);
+}

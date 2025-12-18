@@ -1,0 +1,183 @@
+@mixin secondary-sidenav {
+    // Secondary sidenav layout
+    .secondary-sidenav {
+        height: 100%;
+        background: $color-light;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        border-right: 1px solid $color-mid-x-light;
+    }
+
+    .secondary-nav {
+        height: 100%;
+        background: $color-light;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+
+        &__header {
+            flex: 0 0 auto;
+            display: flex;
+            padding: $spv--large $sph--large;
+            flex-direction: column;
+            align-items: flex-start;
+
+            h4 {
+                margin: 0;
+            }
+        }
+
+        &__search {
+            padding: 0 $sph--large $spv--small $sph--large;
+
+            input[type="search"] {
+                width: 100%;
+                margin-bottom: 0;
+            }
+        }
+
+        &__list {
+            flex: 1 1 0;
+            overflow-y: auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        &__content {
+            flex: 1 1 0;
+            overflow-y: auto;
+            min-height: 0;
+            padding-bottom: 2rem;
+
+            scrollbar-width: thin;
+
+            &::-webkit-scrollbar,
+            &::-webkit-scrollbar-track {
+                width: 8px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                border-radius: 4px;
+            }
+        }
+
+        &__list__group {
+            padding: $spv--small 0;
+
+            p {
+                margin-bottom: 0;
+            }
+
+            &--selected {
+                background: $color-x-light;
+            }
+
+            &--title {
+                margin: $spv--large $sph--large $spv--small $sph--large !important;
+                padding: 0 !important;
+            }
+
+            &--title-selected {
+                padding-left: $sph--small;
+                border-left: 4px solid $color-dark;
+            }
+
+            &--sub-title {
+                font-weight: 700;
+                padding-left: $sph--small;
+                margin: $spv--large $spv--small 0;
+            }
+        }
+
+        &__list__subgroup {
+            margin-top: $spv--small;
+        }
+
+        &__list__item {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: $spv--small $sph--large;
+            gap: $sph--large;
+
+            &:hover {
+                background: rgba($color-mid-x-light, 0.8);
+                cursor: pointer;
+                color: inherit !important;
+                text-decoration: none !important;
+            }
+
+            &[aria-current="page"] {
+                padding-left: calc($sph--large - 4px);
+                background: $color-mid-x-light;
+                border-left: 4px solid $color-dark;
+            }
+
+            &__icons {
+                display: flex;
+                flex-direction: row;
+                gap: $sph--small;
+                align-items: center;
+            }
+        }
+
+        hr {
+            margin: 0 !important;
+        }
+
+        &__footer {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 $sph--large;
+            flex-direction: column;
+            background: $color-light;
+            box-shadow: 0 -6px 8px 0 rgb(229 229 229 / 50%);
+
+            >* {
+                width: 100%;
+            }
+
+            .p-icon--plus {
+                @include vf-icon-plus($color-link);
+            }
+
+            .p-contextual-menu {
+                display: flex;
+                flex-direction: row;
+                justify-content: start;
+                align-items: center;
+                margin: $spv--large 0 $spv--small;
+
+                button {
+                    border: none;
+                    background: none;
+                    color: $color-link;
+                    margin-bottom: 0.5rem;
+                }
+            }
+        }
+    }
+
+    // Layout with secondary sidenav
+    .l-application.has-secondary-sidenav {
+        #main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            overflow: hidden;
+
+            .secondary-sidenav {
+                grid-column: 1;
+            }
+
+            .main-content-area {
+                grid-column: 2;
+                overflow-y: auto;
+            }
+        }
+    }
+}
